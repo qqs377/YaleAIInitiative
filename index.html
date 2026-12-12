@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yale Cores AI Initiative — Community Platform</title>
+  <meta name="description" content="A community for Yale core facilities to share tools, ideas, tutorials and help on implementing AI and agents.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300356B'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='white'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#home" class="brand" aria-label="Yale Cores AI Initiative home">
+      <span class="brand-mark">Y</span>
+      <span class="brand-text"><strong>Yale Cores</strong><small>AI Initiative</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#events">Events &amp; News</a>
+      <a href="#highlights">Highlights</a>
+      <a href="#board">Community Board</a>
+      <a href="#tutorials">Tutorials</a>
+      <a href="#resources">Resources</a>
+      <a href="#cores">Core Directory</a>
+      <a href="#about" class="nav-cta">Join</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================ HOME ============================ -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <span class="eyebrow">Yale Core Facilities · AI &amp; Agents</span>
+          <h1>Building the future of Yale's cores — <span class="hl">together, with AI.</span></h1>
+          <p class="lead">A community for core directors, staff and scientists across Yale to share tools, ideas and lessons learned on implementing AI and agents — and to ask for (or offer) help, anonymously if you prefer.</p>
+          <div class="hero-cta">
+            <a href="#board/new" class="btn btn-light btn-lg">💬 Ask the community</a>
+            <a href="#about" class="btn btn-outline-light btn-lg">Join the initiative</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Featured</h3>
+          <div id="homeEvent"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stats" id="homeStats"></div>
+
+      <div class="how">
+        <div class="how-step"><span>1</span><div><strong>Learn</strong><p>Watch tutorials and browse tools, prompts and guides curated by cores.</p></div></div>
+        <div class="how-step"><span>2</span><div><strong>Ask &amp; share</strong><p>Post challenges anonymously, share ideas, and help colleagues solve theirs.</p></div></div>
+        <div class="how-step"><span>3</span><div><strong>Connect</strong><p>Find cores doing similar work and meet at our events and office hours.</p></div></div>
+      </div>
+
+      <div class="home-grid">
+        <div>
+          <div class="section-head"><h2>💡 Latest highlights</h2><a href="#highlights" class="link-arrow">All highlights →</a></div>
+          <div class="cards-1" id="homeHighlights"></div>
+        </div>
+        <div>
+          <div class="section-head"><h2>💬 Recent discussions</h2><a href="#board" class="link-arrow">Go to board →</a></div>
+          <div class="card mini-list" id="homePosts"></div>
+          <a href="#board/new" class="btn btn-primary btn-block">Post a question or challenge</a>
+        </div>
+      </div>
+
+      <div class="section-head"><h2>🎬 New tutorials</h2><a href="#tutorials" class="link-arrow">All tutorials →</a></div>
+      <div class="cards-3" id="homeTutorials"></div>
+
+      <div class="cta-band">
+        <div>
+          <h2>Have something to share?</h2>
+          <p>An idea, a script that saved you hours, a great video, or a lesson learned — the community grows with every contribution.</p>
+        </div>
+        <div class="cta-buttons">
+          <button class="btn btn-light" data-action="share-highlight">💡 Share an idea</button>
+          <button class="btn btn-outline-light" data-action="suggest-resource">📚 Share a resource</button>
+          <button class="btn btn-outline-light" data-action="add-core">🏛 Add your core</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ EVENTS ============================ -->
+  <section class="view" id="view-events" hidden>
+    <div class="page-head"><div class="container">
+      <h1>📅 Events &amp; News</h1>
+      <p>Symposia, workshops and office hours, plus initiative news. Add events straight to your calendar.</p>
+    </div></div>
+    <div class="container">
+      <div class="toolbar">
+        <div class="pills" id="eventTabs">
+          <button class="pill active" data-tab="upcoming">Upcoming</button>
+          <button class="pill" data-tab="past">Past events</button>
+          <button class="pill" data-tab="news">News</button>
+        </div>
+      </div>
+      <div class="cards-1" id="eventsList"></div>
+    </div>
+  </section>
+
+  <!-- ============================ HIGHLIGHTS ============================ -->
+  <section class="view" id="view-highlights" hidden>
+    <div class="page-head"><div class="container">
+      <h1>💡 Highlights</h1>
+      <p>Ideas, tips, use cases and success stories from cores across Yale. Updated often — and anyone can contribute.</p>
+    </div></div>
+    <div class="container">
+      <div class="toolbar">
+        <div class="pills" id="hlTags"></div>
+        <button class="btn btn-primary" data-action="share-highlight">＋ Share an idea</button>
+      </div>
+      <div class="cards-3 masonry" id="hlList"></div>
+    </div>
+  </section>
+
+  <!-- ============================ BOARD ============================ -->
+  <section class="view" id="view-board" hidden>
+    <div class="page-head"><div class="container">
+      <h1>💬 Community Board</h1>
+      <p>Ask questions, describe challenges, or offer help. <strong>Posting is anonymous</strong> — no login required.</p>
+    </div></div>
+    <div class="container">
+      <div class="notice">
+        ⚠️ <strong>Keep it safe:</strong> never post PHI / patient data, passwords or API keys, or confidential/unpublished information.
+        Be kind and constructive — see the <a href="#about">community guidelines</a>.
+      </div>
+      <div class="toolbar">
+        <div class="pills" id="boardTypeTabs"></div>
+        <a class="btn btn-primary" href="#board/new">＋ New post</a>
+      </div>
+      <div class="toolbar toolbar-filters">
+        <input type="search" id="boardSearch" placeholder="Search posts…">
+        <select id="boardCategory"></select>
+        <select id="boardStatus">
+          <option value="">Open &amp; resolved</option>
+          <option value="open">Open only</option>
+          <option value="resolved">Resolved only</option>
+        </select>
+        <select id="boardSort">
+          <option value="active">Recently active</option>
+          <option value="newest">Newest</option>
+          <option value="votes">Most "me too"</option>
+          <option value="unanswered">Needs answers</option>
+        </select>
+        <button class="btn btn-ghost" id="boardRefresh" title="Refresh">↻</button>
+      </div>
+      <p class="muted small" id="boardSummary"></p>
+      <div id="boardList"></div>
+    </div>
+  </section>
+
+  <!-- ============================ TUTORIALS ============================ -->
+  <section class="view" id="view-tutorials" hidden>
+    <div class="page-head"><div class="container">
+      <h1>🎬 Tutorials</h1>
+      <p>Videos from Yale cores and beyond — from AI fundamentals to building your own agents.</p>
+    </div></div>
+    <div class="container">
+      <div class="toolbar toolbar-filters">
+        <input type="search" id="tutSearch" placeholder="Search tutorials…">
+        <select id="tutLevel"></select>
+        <select id="tutCategory"></select>
+        <button class="btn btn-primary" data-action="suggest-tutorial">＋ Suggest a video</button>
+      </div>
+      <div class="cards-3" id="tutList"></div>
+    </div>
+  </section>
+
+  <!-- ============================ RESOURCES ============================ -->
+  <section class="view" id="view-resources" hidden>
+    <div class="page-head"><div class="container">
+      <h1>📚 Resource Library</h1>
+      <p>Tools, prompt templates, scripts, guides, policies and courses recommended by the community.</p>
+    </div></div>
+    <div class="container">
+      <div class="toolbar toolbar-filters">
+        <input type="search" id="resSearch" placeholder="Search resources…">
+        <select id="resCategory"></select>
+        <button class="btn btn-primary" data-action="suggest-resource">＋ Share a resource</button>
+      </div>
+      <p class="small" id="resTagFilter"></p>
+      <div class="cards-2" id="resList"></div>
+    </div>
+  </section>
+
+  <!-- ============================ CORE DIRECTORY ============================ -->
+  <section class="view" id="view-cores" hidden>
+    <div class="page-head"><div class="container">
+      <h1>🏛 Core Directory</h1>
+      <p>Who is doing what with AI across Yale's cores — find collaborators and people who have solved your problem before.</p>
+    </div></div>
+    <div class="container">
+      <div class="toolbar toolbar-filters">
+        <input type="search" id="coreSearch" placeholder="Search cores, tools, use cases…">
+        <button class="btn btn-primary" data-action="add-core">＋ Add your core</button>
+      </div>
+      <div class="cards-2" id="coreList"></div>
+    </div>
+  </section>
+
+  <!-- ============================ ABOUT / JOIN ============================ -->
+  <section class="view" id="view-about" hidden>
+    <div class="page-head"><div class="container">
+      <h1>🤝 About &amp; Join</h1>
+      <p>Our mission, community guidelines, FAQ — and how to become part of the initiative.</p>
+    </div></div>
+    <div class="container about-grid">
+      <div>
+        <div class="card prose">
+          <h2>Our mission</h2>
+          <p>The Yale Cores AI Initiative connects core facilities across Yale to responsibly adopt AI and agents — improving service quality, efficiency and the user experience. We share what works (and what doesn't), build reusable tools together, and help every core take its next step with AI, whatever its starting point.</p>
+          <h3>What we do</h3>
+          <ul>
+            <li><strong>Events</strong> — 1–3 major symposia/workshops per year, plus informal office hours.</li>
+            <li><strong>Highlights</strong> — frequent short posts on ideas, tips and success stories.</li>
+            <li><strong>Community board</strong> — anonymous Q&amp;A and peer support.</li>
+            <li><strong>Tutorials &amp; resources</strong> — a growing, curated library.</li>
+            <li><strong>Core directory</strong> — find colleagues working on similar problems.</li>
+          </ul>
+        </div>
+
+        <div class="card prose">
+          <h2>Community guidelines</h2>
+          <ol>
+            <li><strong>Protect data.</strong> Never post PHI, patient or human-subject data, credentials/API keys, or confidential, proprietary or unpublished information.</li>
+            <li><strong>Follow Yale policy.</strong> Use AI tools approved for your data classification; check Yale's AI guidance and ask ITS/your compliance office when unsure.</li>
+            <li><strong>Be kind and constructive.</strong> Everyone is at a different stage — no question is too basic.</li>
+            <li><strong>Verify AI output.</strong> Share results with appropriate caveats; humans stay accountable for decisions.</li>
+            <li><strong>Close the loop.</strong> Mark your question resolved and share what worked.</li>
+          </ol>
+          <p class="small muted">Organizers may hide posts that break these guidelines.</p>
+        </div>
+
+        <div class="card prose faq">
+          <h2>FAQ</h2>
+          <details><summary>Is posting on the board really anonymous?</summary>
+            <p>No login is required and posts are not linked to your name or email in the database. You can optionally add a display name. As with any website, standard server logs exist, so still avoid sharing anything sensitive.</p></details>
+          <details><summary>How do I edit or delete my anonymous post?</summary>
+            <p>Your browser keeps a private key for each post/reply you create, so from the <em>same browser</em> you can mark your post resolved, mark helpful replies, or delete it. If you clear your browser data, ask an organizer to remove it.</p></details>
+          <details><summary>Who can see my sign-up details?</summary>
+            <p>Only the initiative organizers. They are never shown on the site. Information you add to the <em>Core directory</em> is public.</p></details>
+          <details><summary>Can I present at an event or record a tutorial?</summary>
+            <p>Yes, please! Suggest a tutorial on the Tutorials page, or post an "Offering help" message on the board, and the organizers will get in touch.</p></details>
+          <details><summary>Which AI tools am I allowed to use with my data?</summary>
+            <p>That depends on the data's classification. Check Yale's official AI guidance and approved tools, and consult ITS or your compliance office for anything involving sensitive data.</p></details>
+        </div>
+      </div>
+
+      <div>
+        <div class="card join-card" id="join">
+          <h2>Join the community</h2>
+          <p class="muted">Get event invitations and connect with colleagues. Your details are visible only to organizers.</p>
+          <form id="joinForm" class="aii-form">
+            <div class="form-grid"></div>
+            <div class="form-actions"><button class="btn btn-primary btn-block" type="submit">Join the initiative</button></div>
+          </form>
+          <p class="small muted" id="contactLine"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ADMIN ============================ -->
+  <section class="view" id="view-admin" hidden>
+    <div class="page-head"><div class="container">
+      <h1>🔐 Organizer panel</h1>
+      <p>Publish events, review community submissions, and moderate the board.</p>
+    </div></div>
+    <div class="container" id="adminRoot"></div>
+  </section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>Yale Cores AI Initiative</strong>
+      <p class="small">A community platform for AI &amp; agents in Yale core facilities.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#board">Community Board</a>
+      <a href="#tutorials">Tutorials</a>
+      <a href="#resources">Resources</a>
+      <a href="#about">Guidelines &amp; FAQ</a>
+      <a href="#admin">Organizer login</a>
+    </div>
+  </div>
+  <div class="container small footer-bottom">© <span id="year"></span> Yale Cores AI Initiative · Demo site · Not an official Yale University website.</div>
+</footer>
+
+<!-- ============================ MODAL & TOASTS ============================ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/events.js"></script>
+<script src="js/highlights.js"></script>
+<script src="js/board.js"></script>
+<script src="js/tutorials.js"></script>
+<script src="js/resources.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
